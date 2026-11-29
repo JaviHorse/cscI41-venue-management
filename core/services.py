@@ -17,16 +17,18 @@ def _local_date(value):
     return value.date()
 
 
+def _renovation_end(renovation):
+    # A finished renovation ends on Date_Completed; an unfinished one is planned to end on Planned_End_Date.
+    return renovation.date_completed or renovation.planned_end_date
+
+
 def _reservation_overlaps_renovation(reservation, renovation):
     start_date = _local_date(reservation.start_datetime)
     end_date = _local_date(reservation.end_datetime)
 
     return (
         end_date >= renovation.date_started
-        and (
-            renovation.date_completed is None
-            or start_date <= renovation.date_completed
-        )
+        and start_date <= _renovation_end(renovation)
     )
 
 
@@ -103,32 +105,32 @@ def create_reservation(
 def create_renovation(
     venue_id,
     date_started,
+    planned_end_date,
     date_completed=None,
     remarks=None,
     renovation_id=None
 ):
+    if planned_end_date < date_started:
+        raise ValidationError(
+            "The planned end date cannot be before the renovation starts."
+        )
+
     if date_completed is not None:
         if date_completed < date_started:
             raise ValidationError(
                 "Renovation completion cannot precede its start."
             )
 
-    overlapping = Renovation.objects.filter(
-        venue_id=venue_id
-    )
+    new_end = date_completed or planned_end_date
 
-    if date_completed is None:
-        overlapping = overlapping.filter(
-            models.Q(date_completed__isnull=True)
-            | models.Q(date_completed__gte=date_started)
-        )
-    else:
-        overlapping = overlapping.filter(
-            date_started__lte=date_completed
-        ).filter(
-            models.Q(date_completed__isnull=True)
-            | models.Q(date_completed__gte=date_started)
-        )
+    # Existing renovations end on Date_Completed if finished, otherwise on Planned_End_Date.
+    overlapping = Renovation.objects.filter(
+        venue_id=venue_id,
+        date_started__lte=new_end,
+    ).filter(
+        models.Q(date_completed__gte=date_started)
+        | models.Q(date_completed__isnull=True, planned_end_date__gte=date_started)
+    )
 
     if overlapping.exists():
         raise ValidationError(
@@ -143,6 +145,7 @@ def create_renovation(
         renovation_id=renovation_id,
         venue_id=venue_id,
         date_started=date_started,
+        planned_end_date=planned_end_date,
         date_completed=date_completed,
         remarks=remarks,
     )

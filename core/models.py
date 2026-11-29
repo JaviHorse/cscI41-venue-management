@@ -140,6 +140,9 @@ class Renovation(models.Model):
         validators=[validate_not_future],
         db_column='Date_Started'
         )
+    # The day the agent expects the work to end. Until the renovation is marked complete,
+    # bookings are blocked only up to this date, not indefinitely.
+    planned_end_date = models.DateField(db_column='Planned_End_Date')
     date_completed = models.DateField(
         null=True,
         blank=True,
@@ -167,7 +170,11 @@ class Renovation(models.Model):
                     models.Q(date_completed__gte=models.F('date_started'))
                 ),
                 name='renovation_valid_dates'
-            )
+            ),
+            models.CheckConstraint(
+                condition=models.Q(planned_end_date__gte=models.F('date_started')),
+                name='renovation_valid_planned_end'
+            ),
         ]
 
     def __str__(self):

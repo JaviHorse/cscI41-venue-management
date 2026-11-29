@@ -20,7 +20,7 @@ SELECT DISTINCT "VENUE"."Venue_ID", "VENUE"."Venue_Name", "VENUE"."Venue_Type", 
 
 -- 5. Available venues: no overlapping reservation or renovation
 -- Used by: GET /venues/?start=2027-01-10T10:00&end=2027-01-10T11:00
-SELECT "VENUE"."Venue_ID", "VENUE"."Venue_Name", "VENUE"."Venue_Type", "VENUE"."Floor", "VENUE"."Floor_Area_Sqm", "VENUE"."Capacity", "VENUE"."Building_ID", "BUILDING"."Building_ID", "BUILDING"."Building_Name", "BUILDING"."Street", "BUILDING"."District", "BUILDING"."City", "BUILDING"."Acquisition_Date" FROM "VENUE" INNER JOIN "BUILDING" ON ("VENUE"."Building_ID" = "BUILDING"."Building_ID") WHERE (NOT (EXISTS(SELECT 1 AS "a" FROM "RESERVATION" "U0" WHERE ("U0"."End_DateTime" > '2027-01-10 10:00:00' AND "U0"."Start_DateTime" < '2027-01-10 11:00:00' AND "U0"."Venue_ID" = ("VENUE"."Venue_ID")) LIMIT 1)) AND NOT (EXISTS(SELECT 1 AS "a" FROM "RENOVATION" "U0" WHERE ("U0"."Date_Started" <= '2027-01-10' AND "U0"."Venue_ID" = ("VENUE"."Venue_ID") AND ("U0"."Date_Completed" IS NULL OR "U0"."Date_Completed" >= '2027-01-10')) LIMIT 1))) ORDER BY "BUILDING"."Building_Name" ASC, "VENUE"."Venue_Name" ASC;
+SELECT "VENUE"."Venue_ID", "VENUE"."Venue_Name", "VENUE"."Venue_Type", "VENUE"."Floor", "VENUE"."Floor_Area_Sqm", "VENUE"."Capacity", "VENUE"."Building_ID", "BUILDING"."Building_ID", "BUILDING"."Building_Name", "BUILDING"."Street", "BUILDING"."District", "BUILDING"."City", "BUILDING"."Acquisition_Date" FROM "VENUE" INNER JOIN "BUILDING" ON ("VENUE"."Building_ID" = "BUILDING"."Building_ID") WHERE (NOT (EXISTS(SELECT 1 AS "a" FROM "RESERVATION" "U0" WHERE ("U0"."End_DateTime" > '2027-01-10 10:00:00' AND "U0"."Start_DateTime" < '2027-01-10 11:00:00' AND "U0"."Venue_ID" = ("VENUE"."Venue_ID")) LIMIT 1)) AND NOT (EXISTS(SELECT 1 AS "a" FROM "RENOVATION" "U0" WHERE ("U0"."Date_Started" <= '2027-01-10' AND "U0"."Venue_ID" = ("VENUE"."Venue_ID") AND ("U0"."Date_Completed" >= '2027-01-10' OR ("U0"."Date_Completed" IS NULL AND "U0"."Planned_End_Date" >= '2027-01-10'))) LIMIT 1))) ORDER BY "BUILDING"."Building_Name" ASC, "VENUE"."Venue_Name" ASC;
 
 -- 6. Venue details with its building
 -- Used by: GET /venues/1000001/
@@ -36,7 +36,7 @@ SELECT "VENUE_ASSIGNMENT"."Assignment_ID", "VENUE_ASSIGNMENT"."Start_Date", "VEN
 
 -- 9. Ongoing renovations of the venue
 -- Used by: GET /venues/1000001/
-SELECT "RENOVATION"."Renovation_ID", "RENOVATION"."Date_Started", "RENOVATION"."Date_Completed", "RENOVATION"."Remarks", "RENOVATION"."Venue_ID" FROM "RENOVATION" WHERE ("RENOVATION"."Date_Started" <= '2027-01-10' AND "RENOVATION"."Venue_ID" = '1000001' AND ("RENOVATION"."Date_Completed" IS NULL OR "RENOVATION"."Date_Completed" >= '2027-01-10'));
+SELECT "RENOVATION"."Renovation_ID", "RENOVATION"."Date_Started", "RENOVATION"."Planned_End_Date", "RENOVATION"."Date_Completed", "RENOVATION"."Remarks", "RENOVATION"."Venue_ID" FROM "RENOVATION" WHERE ("RENOVATION"."Date_Started" <= '2027-01-10' AND "RENOVATION"."Venue_ID" = '1000001' AND ("RENOVATION"."Date_Completed" IS NULL OR "RENOVATION"."Date_Completed" >= '2027-01-10'));
 
 -- 10. Logged-in customer's reservations
 -- Used by: GET /reservations/

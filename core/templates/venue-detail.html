@@ -76,7 +76,9 @@
     <aside class="card">
         <h2>Make a Reservation</h2>
         {% if renovations %}
-            <p class="alert alert-amber">This venue is under renovation right now. Bookings that overlap the renovation will not go through.</p>
+            {% with renovations|first as renovation %}
+            <p class="alert alert-amber">This venue is under renovation right now, planned to end {{ renovation.date_completed|default:renovation.planned_end_date|date:"M j, Y" }}. Bookings that overlap the renovation will not go through.</p>
+            {% endwith %}
         {% endif %}
 
         {% if not request.user.is_authenticated %}

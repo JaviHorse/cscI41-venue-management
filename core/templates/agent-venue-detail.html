@@ -69,7 +69,7 @@
         <h2>Venue Status</h2>
         {% if renovation %}
             <p class="alert alert-amber">
-                Under renovation since {{ renovation.date_started|date:"M j, Y" }}{% if renovation.date_completed %}, until {{ renovation.date_completed|date:"M j, Y" }}{% else %}, with no end date yet{% endif %}.
+                Under renovation since {{ renovation.date_started|date:"M j, Y" }}{% if renovation.date_completed %}, until {{ renovation.date_completed|date:"M j, Y" }}{% else %}, planned to end {{ renovation.planned_end_date|date:"M j, Y" }}{% endif %}.
                 {% if renovation.remarks %}{{ renovation.remarks }}{% endif %}
             </p>
         {% endif %}
@@ -98,8 +98,12 @@
                         <p class="muted small">Finishing the renovation sets today as its last day. The venue can be booked again from tomorrow.</p>
                         <button type="submit" name="action" value="complete_renovation" class="btn btn-primary btn-block">Mark Renovation Complete</button>
                     {% else %}
-                        <p class="muted small">Starting a renovation from today blocks new bookings until you mark it complete.</p>
-                        {{ renovation_form.as_p }}
+                        <p class="muted small">Starting a renovation from today blocks new bookings until its planned end date. Mark it complete when the work is done.</p>
+                        {# Fields one by one: as_p would repeat the non-field errors already shown above. #}
+                        {% for field in renovation_form %}
+                            <p>{{ field.label_tag }} {{ field }}</p>
+                            {{ field.errors }}
+                        {% endfor %}
                         <button type="submit" name="action" value="start_renovation" class="btn btn-light btn-block">Mark as Under Renovation</button>
                     {% endif %}
                 </form>
