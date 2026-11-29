@@ -15,7 +15,7 @@ from django.core.management.base import BaseCommand
 from django.utils import timezone
 
 from core import queries
-from core.models import AmenityType, Building, Venue
+from core.models import AmenityType, Building, Venue, Agent
 
 
 def _quote(value):
@@ -75,6 +75,24 @@ class Command(BaseCommand):
             ('Agent currently assigned to the venue',
              'GET /venues/1000001/',
              queries.current_agent_assignment(venue, today=today)[:1]),
+            ('Agent profile of the logged-in user',
+             'GET /agent/venues/ (and also every /agent/ page through the AgentRequiredMixin)',
+             Agent.objects.filter(profile__user=user)[:1]),
+            ('Venues assigned to the agent',
+             'GET /agent/venues/ and /agent/venues/1000001/',
+             queries.agent_venues(user, today=today).filter(pk='1000001')),
+            ('Upcoming reservations for the venue',
+             'GET /agent/venues/1000001/',
+             queries.upcoming_venue_reservations(venue, now=start)),
+            ('Past reservations for the venue',
+             'GET /agent/venues/1000001',
+             queries.past_venue_reservations(venue, now=start)),
+            ('Venue the agent is adding an amenity to (only venues the agent manages)',
+             'GET /agent/venues/1000001/amenities/new/',
+             queries.agent_venues(user, today=today).filter(pk='1000001')),
+            ('Venue amenity to edit or delete (only on venues the agent manages)',
+             'GET /agent/venue-amenities/1000001/edit/ and GET /agent/venue-amenities/1000001/delete/',
+             queries.agent_venue_amenities(user, today=today).filter(pk='1000001')),
             ('Ongoing renovations of the venue',
              'GET /venues/1000001/',
              queries.ongoing_renovations(venue, today=today)),
