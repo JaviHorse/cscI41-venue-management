@@ -1,15 +1,25 @@
 {% extends "base.html" %}
+{% load static icons %}
 
 {% block title %}State Spaces | Log In{% endblock %}
 
 {% block content %}
-<div class="card auth">
-    <h2>Log In</h2>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-primary btn-block">Login</button>
-    </form>
-    <a class="link-muted" href="{% url 'password_reset' %}">Forgot password?</a>
+<div class="auth-split">
+    <div class="auth-art">
+        {# Other recolored option in static/img/illustrations/: building.svg #}
+        <img class="auth-illustration" src="{% static 'img/illustrations/best-place.svg' %}" alt="">
+        <h1>Find the right space for your event</h1>
+        <p>Browse venues across our buildings, check when they're free, and reserve one in a few steps.</p>
+    </div>
+
+    <div class="card auth">
+        <h2>Log In</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary btn-block">{% icon "log-in" %}Log In</button>
+        </form>
+        <a class="link-muted" href="{% url 'password_reset' %}">Forgot password?</a>
+    </div>
 </div>
 {% endblock %}

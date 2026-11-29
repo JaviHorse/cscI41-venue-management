@@ -158,7 +158,7 @@ class AgentVenueAmenityDeleteView(AgentRequiredMixin, DeleteView):
 
 
 class VenueListView(ListView):
-    """/venues/ — all venues, narrowed by the filters in the URL query string.
+    """/venues/: all venues, narrowed by the filters in the URL query string.
 
     Public: anyone can browse venues. Logging in is only needed to reserve
     (see VenueDetailView.post) and to see your own reservations.
@@ -188,7 +188,7 @@ class VenueListView(ListView):
 
 
 class VenueDetailView(DetailView):
-    """/venues/<venue_id>/ — one venue's details, plus the reservation form."""
+    """/venues/<venue_id>/: one venue's details, plus the reservation form."""
     template_name = 'venue-detail.html'
     context_object_name = 'venue'
     # DetailView reads the ID from a URL parameter named "pk" by default, but our URL names it <venue_id>.
@@ -247,7 +247,7 @@ class VenueDetailView(DetailView):
 
 
 class ReservationListView(LoginRequiredMixin, ListView):
-    """/reservations/ — the logged-in customer's reservations."""
+    """/reservations/: the logged-in customer's reservations."""
     template_name = 'reservation-list.html'
     context_object_name = 'reservations'
 
@@ -256,7 +256,7 @@ class ReservationListView(LoginRequiredMixin, ListView):
 
 
 class ReservationDetailView(LoginRequiredMixin, DetailView):
-    """/reservations/<reservation_id>/ — summary shown after booking."""
+    """/reservations/<reservation_id>/: summary shown after booking."""
     template_name = 'reservation-detail.html'
     context_object_name = 'reservation'
     pk_url_kwarg = 'reservation_id'
