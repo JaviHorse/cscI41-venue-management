@@ -80,7 +80,7 @@ class Command(BaseCommand):
              Agent.objects.filter(profile__user=user)[:1]),
             ('Venues assigned to the agent',
              'GET /agent/venues/ and /agent/venues/1000001/',
-             queries.agent_venues(user, today=today).filter(pk='1000001')),
+             queries.agent_venues(user, today=today)),
             ('Upcoming reservations for the venue',
              'GET /agent/venues/1000001/',
              queries.upcoming_venue_reservations(venue, now=start)),
