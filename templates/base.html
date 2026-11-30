@@ -1,43 +1,91 @@
-{% load static %}
+{% load static icons %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{%block title%}State Spaces{%endblock%}</title>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap">
+        {# Dancing Script is only for the "State Spaces" wordmark in the header. #}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap">
         {# "?v=2" makes browsers download styles.css again instead of using an old saved copy. Raise the number whenever styles.css changes. #}
-        <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=5">
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=16">
+        {# Marks that JavaScript is on, so the mobile sidebar can start closed. Without JS the links simply stay visible under the header. #}
+        <script>document.documentElement.classList.add('js');</script>
         {%block styles%}{%endblock%}
     </head>
     <body>
-        <header class="site-header">
-            <a class="brand" href="{% url 'core:venue-list' %}">State Spaces</a>
-            <nav class="site-nav">
-                <a href="{% url 'core:venue-list' %}">Venues</a>
-                {% if not request.user.is_authenticated or request.user.profile.customer %}
-                    <a href="{% url 'core:reservation-list' %}">My Reservations</a>
-                {% endif %}
-                {% if request.user.profile.agent %}
-                    <a href="{% url 'core:agent-venue-list' %}">My Venues</a>
-                {% endif %}
-            </nav>
-            {% if request.user.is_authenticated %}
-                <div class="user">
-                    <span>Hello, {{ request.user }}!</span>
-                    <form method="POST" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-light">Logout</button>
-                    </form>
+        {% with page=request.resolver_match.url_name %}
+        <header class="site-header" id="site-header">
+            <div class="header-bar">
+                <a class="brand" href="{% url 'core:venue-list' %}">State Spaces</a>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu">
+                    {% icon "menu" %}
+                </button>
+            </div>
+
+            {# Desktop: the links sit in the header bar. Phones: this becomes a sidebar that slides in from the right. #}
+            <div class="header-menu" id="header-menu">
+                <div class="sidebar-head">
+                    <span class="brand">State Spaces</span>
+                    <button type="button" class="menu-close" aria-label="Close menu">{% icon "x" %}</button>
                 </div>
-            {% else %}
-                <a class="btn btn-light user" href="{% url 'login' %}">Log In</a>
-            {% endif %}
+                <nav class="site-nav" aria-label="Main">
+                    <a href="{% url 'core:venue-list' %}" {% if page == 'venue-list' or page == 'venue-detail' %}aria-current="page"{% endif %}>{% icon "building-2" %}Venues</a>
+                    {% if not request.user.is_authenticated or request.user.profile.customer %}
+                        <a href="{% url 'core:reservation-list' %}" {% if page == 'reservation-list' or page == 'reservation-detail' %}aria-current="page"{% endif %}>{% icon "calendar-days" %}My Reservations</a>
+                    {% endif %}
+                    {% if request.user.profile.agent %}
+                        <a href="{% url 'core:agent-venue-list' %}" {% if page|slice:":6" == 'agent-' %}aria-current="page"{% endif %}>{% icon "briefcase" %}My Venues</a>
+                    {% endif %}
+                </nav>
+                {% if request.user.is_authenticated %}
+                    <div class="user">
+                        <span class="user-greeting">Hello, {{ request.user }}!</span>
+                        <form method="POST" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-light">{% icon "log-out" %}Logout</button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="user">
+                        <a class="btn btn-light" href="{% url 'login' %}">{% icon "log-in" %}Log In</a>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="menu-backdrop"></div>
         </header>
+        {% endwith %}
         {%block header%}{%endblock%}
         <div id="content">
             {%block content%}{%endblock%}
         </div>
+        <script>
+            // Mobile sidebar: the menu button opens it; the close button, the dimmed backdrop and Escape close it.
+            (function () {
+                var header = document.getElementById('site-header');
+                var toggle = header.querySelector('.menu-toggle');
+                var closeButton = header.querySelector('.menu-close');
+                var backdrop = header.querySelector('.menu-backdrop');
+
+                function setOpen(open) {
+                    header.classList.toggle('is-open', open);
+                    toggle.setAttribute('aria-expanded', open);
+                    document.body.classList.toggle('menu-open', open);   // stops the page scrolling behind the sidebar
+                    (open ? closeButton : toggle).focus();
+                }
+
+                toggle.addEventListener('click', function () { setOpen(true); });
+                closeButton.addEventListener('click', function () { setOpen(false); });
+                backdrop.addEventListener('click', function () { setOpen(false); });
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && header.classList.contains('is-open')) setOpen(false);
+                });
+                // Rotating or resizing to desktop width closes it so the desktop header isn't stuck "open".
+                window.matchMedia('(min-width: 761px)').addEventListener('change', function (query) {
+                    if (query.matches && header.classList.contains('is-open')) setOpen(false);
+                });
+            })();
+        </script>
         {%block scripts%}{%endblock%}
     </body>
 </html>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load icons %}
 
 {% block title %}State Spaces | Logged Out{% endblock %}
 
@@ -6,6 +7,6 @@
 <div class="card auth">
     <h2>You're Logged Out</h2>
     <p>Thanks for using State Spaces.</p>
-    <a class="btn btn-primary btn-block" href="{% url 'login' %}">Log In Again</a>
+    <a class="btn btn-primary btn-block" href="{% url 'login' %}">{% icon "log-in" %}Log In Again</a>
 </div>
 {% endblock %}
