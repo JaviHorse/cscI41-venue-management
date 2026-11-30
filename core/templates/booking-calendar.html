@@ -14,7 +14,7 @@
         {% for renovation in venue.renovations.all %}
             <li data-kind="renovation"
                 data-start="{{ renovation.date_started|date:'Y-m-d' }}"
-                data-end="{{ renovation.date_completed|date:'Y-m-d' }}"
+                data-end="{{ renovation.date_completed|default:renovation.planned_end_date|date:'Y-m-d' }}"
                 data-label="Under renovation"></li>
         {% endfor %}
     </ul>

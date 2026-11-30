@@ -128,13 +128,15 @@ def search_venues(building=None, venue_type=None, min_capacity=None,
             start_datetime__lt=end,
             end_datetime__gt=start,
         )
-        # Renovations are stored as dates, and an unfinished one has no Date_Completed yet.
+        # Renovations are stored as dates. A finished one ends on Date_Completed;
+        # an unfinished one blocks bookings only up to its Planned_End_Date.
+        start_day = timezone.localtime(start).date()
         under_renovation = Renovation.objects.filter(
             venue=OuterRef('pk'),
             date_started__lte=timezone.localtime(end).date(),
         ).filter(
-            Q(date_completed__isnull=True)
-            | Q(date_completed__gte=timezone.localtime(start).date())
+            Q(date_completed__gte=start_day)
+            | Q(date_completed__isnull=True, planned_end_date__gte=start_day)
         )
         venues = venues.exclude(Exists(booked)).exclude(
             Exists(under_renovation))
@@ -170,6 +172,8 @@ def current_agent_assignment(venue, today=None):
 
 
 def ongoing_renovations(venue, today=None):
+    # "Ongoing" means started and not yet marked complete, even if it runs past its planned end,
+    # so the agent can still see it and mark it complete.
     today = today or timezone.localdate()
     return (
         Renovation.objects

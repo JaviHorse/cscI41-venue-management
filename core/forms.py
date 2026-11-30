@@ -1,4 +1,5 @@
 from django import forms
+from django.utils import timezone
 from .models import Reservation, Renovation, VenueAmenity
 from . import queries
 
@@ -55,7 +56,18 @@ class VenueFilterForm(forms.Form):
 class RenovationForm(forms.ModelForm):
     class Meta:
         model = Renovation
-        fields = ['remarks']
+        fields = ['planned_end_date', 'remarks']
+        labels = {'planned_end_date': 'Planned end date'}
+        widgets = {
+            'planned_end_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+        }
+
+    def clean_planned_end_date(self):
+        # Renovations start today (see AgentVenueDetailView), so the planned end can't be in the past.
+        planned_end_date = self.cleaned_data['planned_end_date']
+        if planned_end_date < timezone.localdate():
+            raise forms.ValidationError('The planned end date cannot be in the past.')
+        return planned_end_date
 
 class VenueAmenityForm(forms.ModelForm):
     quantity = forms.IntegerField(min_value=1, initial=1)

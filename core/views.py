@@ -71,6 +71,7 @@ class AgentVenueDetailView(AgentRequiredMixin, DetailView):
                     create_renovation(
                         venue_id=self.object.pk,
                         date_started=timezone.localdate(),
+                        planned_end_date=renovation_form.cleaned_data['planned_end_date'],
                         remarks=renovation_form.cleaned_data['remarks'] or None,
                     )
                     return redirect('core:agent-venue-detail', venue_id=self.object.pk)
@@ -79,7 +80,8 @@ class AgentVenueDetailView(AgentRequiredMixin, DetailView):
                         renovation_form.add_error(None, message)
 
         elif action == 'complete_renovation':
-            renovation_form = RenovationForm(request.POST)
+            # Unbound: this button sends no planned end date, so a bound form would report it as missing.
+            renovation_form = RenovationForm()
             renovation = queries.ongoing_renovations(self.object).first()
             if renovation is None:
                 renovation_form.add_error(None, 'This venue is not under renovation.')

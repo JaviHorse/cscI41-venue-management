@@ -157,25 +157,27 @@ class Command(BaseCommand):
         # Stores the renovation history
         # Has start, end date, and short description
         # The last record has None as its completion date to signify that its an ongoing renovation
+        # Its planned end (Dec 15, 2026) is before that venue's Jan 20, 2027 reservation
         renovations = [
-            ("1000001", date(2025, 1, 10), date(2025, 2, 10),
+            ("1000001", date(2025, 1, 10), date(2025, 2, 10), date(2025, 2, 10),
              "Sound system upgrade", "1000001"),
-            ("1000002", date(2025, 3, 5), date(2025, 4, 1),
+            ("1000002", date(2025, 3, 5), date(2025, 3, 31), date(2025, 4, 1),
              "Flooring replacement", "1000002"),
-            ("1000003", date(2025, 5, 12), date(2025, 5, 30),
+            ("1000003", date(2025, 5, 12), date(2025, 5, 30), date(2025, 5, 30),
              "Lighting improvement", "1000003"),
-            ("1000004", date(2025, 7, 1), date(2025, 8, 15),
+            ("1000004", date(2025, 7, 1), date(2025, 8, 1), date(2025, 8, 15),
              "Air conditioning upgrade", "1000004"),
-            ("1000005", date(2026, 10, 1), None,
+            ("1000005", date(2026, 10, 1), date(2026, 12, 15), None,
              "Interior repainting in progress", "1000005"),
         ]
 
         counts["RENOVATION"] = 0
 
-        for pk, start, completed, remarks, venue_id in renovations:
+        for pk, start, planned_end, completed, remarks, venue_id in renovations:
             _, created = seed(
                 Renovation, pk,
                 date_started=start,
+                planned_end_date=planned_end,
                 date_completed=completed,
                 remarks=remarks,
                 venue_id=venue_id

@@ -6,7 +6,7 @@ CREATE TABLE "VENUE" ("Venue_Name" varchar(100) NOT NULL, "Venue_Type" varchar(1
 
 CREATE TABLE "VENUE_ASSIGNMENT" ("Start_Date" date NOT NULL, "End_Date" date NULL, "Agent_ID" varchar(7) NOT NULL REFERENCES "AGENT" ("Agent_ID") DEFERRABLE INITIALLY DEFERRED, "Venue_ID" varchar(7) NOT NULL REFERENCES "VENUE" ("Venue_ID") DEFERRABLE INITIALLY DEFERRED, "Assignment_ID" varchar(7) NOT NULL PRIMARY KEY, CONSTRAINT "assignment_valid_dates" CHECK ("End_Date" >= ("Start_Date")));
 
-CREATE TABLE "RENOVATION" ("Renovation_ID" varchar(7) NOT NULL PRIMARY KEY, "Date_Started" date NOT NULL, "Date_Completed" date NULL, "Remarks" varchar(200) NULL, "Venue_ID" varchar(7) NOT NULL REFERENCES "VENUE" ("Venue_ID") DEFERRABLE INITIALLY DEFERRED, CONSTRAINT "renovation_valid_dates" CHECK (("Date_Completed" IS NULL OR "Date_Completed" >= ("Date_Started"))));
+CREATE TABLE "RENOVATION" ("Renovation_ID" varchar(7) NOT NULL PRIMARY KEY, "Date_Started" date NOT NULL, "Date_Completed" date NULL, "Remarks" varchar(200) NULL, "Venue_ID" varchar(7) NOT NULL REFERENCES "VENUE" ("Venue_ID") DEFERRABLE INITIALLY DEFERRED, "Planned_End_Date" date NOT NULL, CONSTRAINT "renovation_valid_dates" CHECK (("Date_Completed" IS NULL OR "Date_Completed" >= ("Date_Started"))), CONSTRAINT "renovation_valid_planned_end" CHECK ("Planned_End_Date" >= ("Date_Started")));
 
 CREATE TABLE "AMENITY_TYPE" ("Amenity_Name" varchar(50) NOT NULL, "Amenity_ID" varchar(7) NOT NULL PRIMARY KEY);
 
