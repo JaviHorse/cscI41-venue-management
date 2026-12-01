@@ -1,4 +1,4 @@
-
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 from .validators import validate_not_future, validate_past_date, seven_digit_id_validator
@@ -122,6 +122,27 @@ class VenueAssignment(models.Model):
                 name='assignment_valid_dates'
             )
         ]
+
+    #Prevents the agents assignment from overlapping
+    def clean(self):
+        #Kailangan ng start date and venue before looking for the overlaps
+        if not self.start_date:
+            return
+        if self.end_date is not None and self.end_date < self.start_date:
+            raise ValidationError({'end_date': 'End date cannot precede start date.'})
+        if not self.venue_id:
+            return
+        #Find assignments that are still active based sa start date
+        overlaps = VenueAssignment.objects.filter(venue_id=self.venue_id).filter(
+            models.Q(end_date__isnull=True) | models.Q(end_date__gte=self.start_date)
+        )
+        if self.end_date is not None:
+            overlaps = overlaps.filter(start_date__lte=self.end_date) #An assignment starting after this date cannot overlap
+        if not self._state.adding:
+            overlaps = overlaps.exclude(pk=self.pk)
+        #When editing, it skips this assignment para it wont conflict with itself with the overlap logic
+        if overlaps.exists():
+            raise ValidationError('This venue already has an assignment during these dates.')
 
     def __str__(self):
         return f"{self.agent} - {self.venue}"
