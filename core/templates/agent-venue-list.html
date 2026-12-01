@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
 {% block title %}State Spaces | My Venues{% endblock %}
 
@@ -21,16 +21,16 @@
                 <div class="card-top">
                     <span class="chip">{{ venue.venue_type }}</span>
                     {% if venue.is_under_renovation %}
-                        <span class="badge badge-amber">Under Renovation</span>
+                        <span class="badge badge-amber">{% icon "hammer" "icon-sm" %}Under Renovation</span>
                     {% else %}
-                        <span class="badge badge-green">Open for Booking</span>
+                        <span class="badge badge-green">{% icon "circle-check" "icon-sm" %}Open for Booking</span>
                     {% endif %}
                 </div>
                 <h3>{{ venue.venue_name }}</h3>
                 <p class="muted">Floor {{ venue.floor }}, {{ venue.building.building_name }}, {{ venue.building.street }}, {{ venue.building.district }}, {{ venue.building.city }}</p>
                 <ul class="facts">
-                    <li><strong>{{ venue.capacity }}</strong> people</li>
-                    <li><strong>{{ venue.floor_area_sqm }}</strong> sqm</li>
+                    <li>{% icon "users" %}<span><strong>{{ venue.capacity }}</strong> people</span></li>
+                    <li>{% icon "ruler" %}<span><strong>{{ venue.floor_area_sqm }}</strong> sqm</span></li>
                 </ul>
                 <ul class="chip-list">
                     {% for venue_amenity in venue.venue_amenities.all %}
@@ -41,7 +41,7 @@
                 </ul>
             </div>
 
-            <a class="btn btn-primary" href="{% url 'core:agent-venue-detail' venue.pk %}">View Reservations</a>
+            <a class="btn btn-primary" href="{% url 'core:agent-venue-detail' venue.pk %}">View Reservations{% icon "arrow-right" %}</a>
         </article>
     {% empty %}
         <div class="card empty">
