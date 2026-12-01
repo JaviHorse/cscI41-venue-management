@@ -224,7 +224,7 @@ __marimo__/
 
 .vscode/
 
-#database backup in case I fck up the database
+#database backup in case 
 backups/
 
 # Test database cuz i might make a mistake
