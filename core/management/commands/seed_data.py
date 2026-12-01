@@ -57,6 +57,11 @@ class Command(BaseCommand):
              "Malate", "Manila", date(2012, 11, 20)),
             ("1000005", "BGC Conference Tower", "5th Avenue",
              "Bonifacio Global City", "Taguig City", date(2022, 1, 5)),
+            # Demo assumption: acquisition dates were not supplied.
+            ("1000006", "Revana Peak", "81st Street",
+             "3rd District", "Metro City", date(2024, 1, 1)),
+            ("1000007", "Mavia Center", "Maker Street",
+             "4th District", "Metro City", date(2024, 1, 1)),
         ]
 
         counts["BUILDING"] = 0
@@ -83,6 +88,9 @@ class Command(BaseCommand):
             ("1000003", "Angela", "Reyes", "1000003"),
             ("1000004", "Carlos", "Mendoza", "1000004"),
             ("1000005", "Patricia", "Garcia", "1000005"),
+            ("1000006", "Luke", "Mendoza", "1000006"),
+            ("1000007", "Giulio", "Zamora", "1000006"),
+            ("1000008", "Rebecca", "Miller", "1000007"),
         ]
 
         counts["AGENT"] = 0
@@ -109,6 +117,12 @@ class Command(BaseCommand):
             ("1000003", "Executive Meeting Room", "Meeting Room", 5, 80.0, 30, "1000003"),
             ("1000004", "Cultural Exhibition Hall", "Exhibition Hall", 1, 600.0, 400, "1000004"),
             ("1000005", "BGC Function Room", "Function Room", 10, 150.0, 100, "1000005"),
+            ("2018631", "Agila Room", "Meeting room", "6F", 30.0, 22, "1000006"),
+            ("1000006", "Lumina Workstation", "Computer workstations", "5F", 156.0, 50, "1000006"),
+            ("1000007", "White Table Pantry", "Pantry", "5F", 82.0, 59, "1000006"),
+            # Demo assumptions: floor areas and capacities for these two venues.
+            ("1000008", "Maestro Cuisina", "Banquet Hall", "GF", 120.0, 60, "1000006"),
+            ("1000009", "Lancasteria Study Halls", "Study Area", "2F", 40.0, 20, "1000007"),
         ]
 
         counts["VENUE"] = 0
@@ -138,6 +152,12 @@ class Command(BaseCommand):
             ("1000003", date(2026, 9, 1), date(2027, 8, 31), "1000003", "1000003"),
             ("1000004", date(2026, 9, 1), date(2027, 8, 31), "1000004", "1000004"),
             ("1000005", date(2026, 9, 1), date(2027, 8, 31), "1000005", "1000005"),
+            # Demo assumption: assignments start before the 2024 bookings and are open-ended.
+            ("1000006", date(2024, 8, 1), None, "1000006", "2018631"),
+            ("1000007", date(2024, 8, 1), None, "1000006", "1000006"),
+            ("1000008", date(2024, 8, 1), None, "1000006", "1000007"),
+            ("1000009", date(2024, 8, 1), None, "1000007", "1000008"),
+            ("1000010", date(2024, 8, 1), None, "1000008", "1000009"),
         ]
 
         counts["VENUE_ASSIGNMENT"] = 0
@@ -169,6 +189,9 @@ class Command(BaseCommand):
              "Air conditioning upgrade", "1000004"),
             ("1000005", date(2026, 10, 1), date(2026, 12, 15), None,
              "Interior repainting in progress", "1000005"),
+            # Demo assumption: start and planned end dates for Agila's ongoing renovation.
+            ("1000006", date(2026, 11, 1), date(2026, 12, 31), None,
+             None, "2018631"),
         ]
 
         counts["RENOVATION"] = 0
@@ -195,6 +218,17 @@ class Command(BaseCommand):
             ("1000003", "Air Conditioning"),
             ("1000004", "Wi-Fi Router"),
             ("1000005", "Conference Tables"),
+            ("1000006", "LCD TV"),
+            ("1000007", "Table"),
+            ("1000008", "Chair"),
+            ("1000009", "PC workstations"),
+            ("1000010", "Microwave oven"),
+            ("1000011", "Coffee press"),
+            ("1000012", "Sink"),
+            ("1000013", "Plate"),
+            ("1000014", "Utensil set"),
+            ("1000015", "Long table"),
+            ("1000016", "Round table"),
         ]
 
         counts["AMENITY_TYPE"] = 0
@@ -220,6 +254,20 @@ class Command(BaseCommand):
             ("1000003", "Ceiling-mounted AC units", 3, date(2025, 6, 1), "1000003", "1000003"),
             ("1000004", "High-speed wireless router", 5, date(2025, 8, 20), "1000004", "1000004"),
             ("1000005", "Modular conference tables", 10, date(2026, 1, 15), "1000005", "1000005"),
+            # Demo assumption: August 1, 2024 installation dates. Where only the
+            # amenity name was supplied, reuse it for the required description.
+            ("1000006", "45-inch widescreen Samsung LCD screen", 1, date(2024, 8, 1), "2018631", "1000006"),
+            ("1000007", "8 ft × 3 ft wooden table with glass top", 1, date(2024, 8, 1), "2018631", "1000007"),
+            ("1000008", "Micaiah C33 office chair", 22, date(2024, 8, 1), "2018631", "1000008"),
+            ("1000009", "PC workstations", 50, date(2024, 8, 1), "1000006", "1000009"),
+            ("1000010", "Microwave oven", 2, date(2024, 8, 1), "1000007", "1000010"),
+            ("1000011", "Coffee press", 1, date(2024, 8, 1), "1000007", "1000011"),
+            ("1000012", "Sink", 2, date(2024, 8, 1), "1000007", "1000012"),
+            ("1000013", "Plate", 50, date(2024, 8, 1), "1000007", "1000013"),
+            ("1000014", "Utensil set", 80, date(2024, 8, 1), "1000007", "1000014"),
+            ("1000015", "Long table", 6, date(2024, 8, 1), "1000007", "1000015"),
+            ("1000016", "Round table", 4, date(2024, 8, 1), "1000007", "1000016"),
+            ("1000017", "Chair", 65, date(2024, 8, 1), "1000007", "1000008"),
         ]
 
         counts["VENUE_AMENITY"] = 0
@@ -247,6 +295,7 @@ class Command(BaseCommand):
             ("1000003", "Erin", "Maranan", "A", date(2001, 1, 8), "Makati City"),
             ("1000004", "CJ", "Landicho", "J", date(1997, 11, 19), "Manila"),
             ("1000005", "Carl", "Basco", "C", date(1999, 5, 30), "Taguig City"),
+            ("1000006", "Colleen", "Reyes", "L", date(2002, 7, 17), "Metro"),
         ]
 
         counts["CUSTOMER"] = 0
@@ -286,6 +335,14 @@ class Command(BaseCommand):
              local_dt(2027, 1, 18, 16), 250, "1000004", "1000004"),
             ("1000005", local_dt(2027, 1, 20, 14),
              local_dt(2027, 1, 20, 18), 80, "1000005", "1000005"),
+            ("1000006", local_dt(2024, 8, 24, 9),
+             local_dt(2024, 8, 25, 17), 25, "1000006", "1000006"),
+            ("1000007", local_dt(2024, 8, 24, 11),
+             local_dt(2024, 8, 25, 19), 25, "1000007", "1000006"),
+            ("1000008", local_dt(2024, 8, 25, 19, 30),
+             local_dt(2024, 8, 25, 23), 48, "1000008", "1000006"),
+            ("1000009", local_dt(2024, 9, 1, 10),
+             local_dt(2024, 9, 1, 17), 2, "1000009", "1000006"),
         ]
 
         counts["RESERVATION"] = 0
