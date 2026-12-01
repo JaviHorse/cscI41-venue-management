@@ -76,7 +76,7 @@ This creates the database tables using Django migrations.
 python manage.py seed_data
 ```
 
-The script inserts five sample records into each of the nine project tables.
+The script inserts sample records into each of the nine project tables.
 
 Running the script again will not create duplicate records with the same seed IDs.
 
