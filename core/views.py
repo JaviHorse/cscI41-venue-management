@@ -30,7 +30,7 @@ class AgentVenueListView(AgentRequiredMixin, ListView):
     /agent/venues/
     Here we display the venues that the agent is currently handling.
     """
-    template_name = 'agent-venue-list.html' #TODO: make template
+    template_name = 'agent-venue-list.html' 
     context_object_name = 'venues'
 
     def get_queryset(self):
@@ -42,7 +42,7 @@ class AgentVenueDetailView(AgentRequiredMixin, DetailView):
     Detail page of a venue that an agent manages.
     Shows its reservations, renovation status, and amenities.
     """
-    template_name = 'agent-venue-detail.html' # TODO: make template
+    template_name = 'agent-venue-detail.html' 
     context_object_name = 'venue'
     pk_url_kwarg = 'venue_id'
 
@@ -100,7 +100,7 @@ class AgentVenueAmenityCreateView(AgentRequiredMixin, CreateView):
     Adds an amenity to a venue that the agent manages.
     """
     form_class = VenueAmenityForm
-    template_name = 'agent-venue-amenity-form.html' # TODO: make this template
+    template_name = 'agent-venue-amenity-form.html' 
 
     def get_venue(self):
         # Make sure the venue is assigned to the agent
@@ -146,7 +146,7 @@ class AgentVenueAmenityDeleteView(AgentRequiredMixin, DeleteView):
     """
     /agent/venue-amenities/<venue_amenity_id>/delete/
     """
-    template_name = 'agent-venue-amenity-confirm-delete.html' # TODO: make this template
+    template_name = 'agent-venue-amenity-confirm-delete.html' 
     context_object_name = 'venue_amenity'
     pk_url_kwarg = 'venue_amenity_id'
 
