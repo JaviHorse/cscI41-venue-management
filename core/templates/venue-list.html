@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
 {% block title %}State Spaces | Venues{% endblock %}
 
@@ -44,9 +44,9 @@
                     </div>
                 {% endif %}
             {% endfor %}
-            <button type="submit" class="btn btn-primary btn-block">Check Availability</button>
+            <button type="submit" class="btn btn-primary btn-block">{% icon "search" %}Check Availability</button>
         </form>
-        <a class="link-muted" href="{% url 'core:venue-list' %}">Clear filters</a>
+        <a class="link-muted" href="{% url 'core:venue-list' %}">{% icon "x" "icon-sm" %}Clear filters</a>
     </aside>
 
     <section>
@@ -64,16 +64,16 @@
                     <div class="card-top">
                         <span class="chip">{{ venue.venue_type }}</span>
                         {% if filter_form.is_valid and filter_form.cleaned_data.start %}
-                            <span class="badge badge-green">Available</span>
+                            <span class="badge badge-green">{% icon "circle-check" "icon-sm" %}Available</span>
                         {% endif %}
                     </div>
                     <h3>{{ venue.venue_name }}</h3>
                     <p class="muted">{{ venue.building.building_name }} · Floor {{ venue.floor }}</p>
                     <ul class="facts">
-                        <li><strong>{{ venue.capacity }}</strong> people</li>
-                        <li><strong>{{ venue.floor_area_sqm }}</strong> sqm</li>
+                        <li>{% icon "users" %}<span><strong>{{ venue.capacity }}</strong> people</span></li>
+                        <li>{% icon "ruler" %}<span><strong>{{ venue.floor_area_sqm }}</strong> sqm</span></li>
                     </ul>
-                    <a class="btn btn-primary btn-block" href="{% url 'core:venue-detail' venue.pk %}">View Venue</a>
+                    <a class="btn btn-primary btn-block" href="{% url 'core:venue-detail' venue.pk %}">View Venue{% icon "arrow-right" %}</a>
                 </article>
             {% empty %}
                 <p class="card empty">No venues match your filters.</p>

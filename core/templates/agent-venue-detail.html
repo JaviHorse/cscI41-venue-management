@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
 {% block title %}State Spaces | {{ venue.venue_name }}{% endblock %}
 
 {% block content %}
-<a class="back" href="{% url 'core:agent-venue-list' %}">← Back to My Venues</a>
+<a class="back" href="{% url 'core:agent-venue-list' %}">{% icon "arrow-left" %}Back to My Venues</a>
 
 <div class="layout layout-detail">
     <section class="card">
@@ -14,22 +14,22 @@
         <div class="card-top">
             <span class="chip">{{ venue.venue_type }}</span>
             {% if renovation %}
-                <span class="badge badge-amber">Under Renovation</span>
+                <span class="badge badge-amber">{% icon "hammer" "icon-sm" %}Under Renovation</span>
             {% else %}
-                <span class="badge badge-green">Open for Booking</span>
+                <span class="badge badge-green">{% icon "circle-check" "icon-sm" %}Open for Booking</span>
             {% endif %}
         </div>
         <h2>{{ venue.venue_name }}</h2>
         <p class="muted">Floor {{ venue.floor }}, {{ venue.building.building_name }}, {{ venue.building.street }}, {{ venue.building.district }}, {{ venue.building.city }}</p>
         <ul class="facts">
-            <li><strong>{{ venue.capacity }}</strong> people</li>
-            <li><strong>{{ venue.floor_area_sqm }}</strong> sqm</li>
+            <li>{% icon "users" %}<span><strong>{{ venue.capacity }}</strong> people</span></li>
+            <li>{% icon "ruler" %}<span><strong>{{ venue.floor_area_sqm }}</strong> sqm</span></li>
         </ul>
 
         <div class="detail-section">
             <div class="section-head">
                 <h3>Amenities</h3>
-                <a class="btn btn-light btn-small" href="{% url 'core:agent-venue-amenity-create' venue.pk %}">+ Add Amenity</a>
+                <a class="btn btn-light btn-small" href="{% url 'core:agent-venue-amenity-create' venue.pk %}">{% icon "plus" %}Add Amenity</a>
             </div>
             {% if amenities %}
                 <div class="table-wrap">
@@ -51,8 +51,8 @@
                                     <td>{{ amenity.quantity }}</td>
                                     <td>{{ amenity.installation_date|date:"M j, Y" }}</td>
                                     <td class="row-actions">
-                                        <a href="{% url 'core:agent-venue-amenity-update' amenity.pk %}">Edit</a>
-                                        <a class="danger-link" href="{% url 'core:agent-venue-amenity-delete' amenity.pk %}">Delete</a>
+                                        <a href="{% url 'core:agent-venue-amenity-update' amenity.pk %}">{% icon "pencil" "icon-sm" %}Edit</a>
+                                        <a class="danger-link" href="{% url 'core:agent-venue-amenity-delete' amenity.pk %}">{% icon "trash-2" "icon-sm" %}Delete</a>
                                     </td>
                                 </tr>
                             {% endfor %}
@@ -69,8 +69,8 @@
         <h2>Venue Status</h2>
         {% if renovation %}
             <p class="alert alert-amber">
-                Under renovation since {{ renovation.date_started|date:"M j, Y" }}{% if renovation.date_completed %}, until {{ renovation.date_completed|date:"M j, Y" }}{% else %}, planned to end {{ renovation.planned_end_date|date:"M j, Y" }}{% endif %}.
-                {% if renovation.remarks %}{{ renovation.remarks }}{% endif %}
+                {% icon "hammer" %}<span>Under renovation since {{ renovation.date_started|date:"M j, Y" }}{% if renovation.date_completed %}, until {{ renovation.date_completed|date:"M j, Y" }}{% else %}, planned to end {{ renovation.planned_end_date|date:"M j, Y" }}{% endif %}.
+                {% if renovation.remarks %}{{ renovation.remarks }}{% endif %}</span>
             </p>
         {% endif %}
         <dl class="status-list">
@@ -96,7 +96,7 @@
                     {% csrf_token %}
                     {% if renovation %}
                         <p class="muted small">Finishing the renovation sets today as its last day. The venue can be booked again from tomorrow.</p>
-                        <button type="submit" name="action" value="complete_renovation" class="btn btn-primary btn-block">Mark Renovation Complete</button>
+                        <button type="submit" name="action" value="complete_renovation" class="btn btn-primary btn-block">{% icon "circle-check" %}Mark Renovation Complete</button>
                     {% else %}
                         <p class="muted small">Starting a renovation from today blocks new bookings until its planned end date. Mark it complete when the work is done.</p>
                         {# Fields one by one: as_p would repeat the non-field errors already shown above. #}
@@ -104,13 +104,13 @@
                             <p>{{ field.label_tag }} {{ field }}</p>
                             {{ field.errors }}
                         {% endfor %}
-                        <button type="submit" name="action" value="start_renovation" class="btn btn-light btn-block">Mark as Under Renovation</button>
+                        <button type="submit" name="action" value="start_renovation" class="btn btn-light btn-block">{% icon "hammer" %}Mark as Under Renovation</button>
                     {% endif %}
                 </form>
             {% endif %}
         </div>
 
-        <a class="link-muted" href="{% url 'core:venue-detail' venue.pk %}">See the public venue page</a>
+        <a class="link-muted" href="{% url 'core:venue-detail' venue.pk %}">{% icon "eye" %}See the public venue page</a>
         <div class="detail-section">
             {% include "booking-calendar.html" %}
         </div>

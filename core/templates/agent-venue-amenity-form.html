@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load icons %}
 
 {# Used by both AgentVenueAmenityCreateView (add) and AgentVenueAmenityUpdateView (edit). #}
 {# When editing, the view also sends "venue_amenity", so we can tell the two apart. #}
@@ -6,7 +7,7 @@
 {% block title %}State Spaces | {% if venue_amenity %}Edit{% else %}Add{% endif %} Amenity{% endblock %}
 
 {% block content %}
-<a class="back" href="{% url 'core:agent-venue-detail' venue.pk %}">← Back to {{ venue.venue_name }}</a>
+<a class="back" href="{% url 'core:agent-venue-detail' venue.pk %}">{% icon "arrow-left" %}Back to {{ venue.venue_name }}</a>
 
 <div class="card form-card">
     <h2>{% if venue_amenity %}Edit Amenity{% else %}Add an Amenity{% endif %}</h2>
@@ -16,7 +17,7 @@
         {% csrf_token %}
         {{ form.as_p }}
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">{% if venue_amenity %}Save Changes{% else %}Add Amenity{% endif %}</button>
+            <button type="submit" class="btn btn-primary">{% if venue_amenity %}{% icon "check" %}Save Changes{% else %}{% icon "plus" %}Add Amenity{% endif %}</button>
             <a class="btn btn-light" href="{% url 'core:agent-venue-detail' venue.pk %}">Cancel</a>
         </div>
     </form>

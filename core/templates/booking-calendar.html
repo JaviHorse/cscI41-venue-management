@@ -1,3 +1,4 @@
+{% load icons %}
 {# Small month calendar of when this venue is booked or under renovation. #}
 {# Used by venue-detail.html and agent-venue-detail.html with {% include "booking-calendar.html" %}; both pages already have "venue". #}
 <div class="booking-calendar" data-today="{% now 'Y-m-d' %}">
@@ -20,9 +21,9 @@
     </ul>
 
     <div class="calendar-head">
-        <button type="button" class="calendar-nav" data-step="-1" aria-label="Previous month">‹</button>
+        <button type="button" class="calendar-nav" data-step="-1" aria-label="Previous month">{% icon "chevron-left" %}</button>
         <strong class="calendar-title"></strong>
-        <button type="button" class="calendar-nav" data-step="1" aria-label="Next month">›</button>
+        <button type="button" class="calendar-nav" data-step="1" aria-label="Next month">{% icon "chevron-right" %}</button>
     </div>
     <div class="calendar-grid"></div>
     <ul class="calendar-legend">

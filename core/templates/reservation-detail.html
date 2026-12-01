@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
 {% block title %}State Spaces | Reservation {{ reservation.reservation_id }}{% endblock %}
 
 {% block content %}
-<a class="back" href="{% url 'core:reservation-list' %}">← Back to My Reservations</a>
+<a class="back" href="{% url 'core:reservation-list' %}">{% icon "arrow-left" %}Back to My Reservations</a>
 
 <div class="card">
     {% with 'img/venues/'|add:reservation.venue.pk|add:'.jpg' as photo %}
@@ -15,12 +15,12 @@
             <p class="muted small">Reservation</p>
             <h2>{{ reservation.reservation_id }}</h2>
         </div>
-        <span class="badge badge-primary">{{ reservation.expected_participants }} participants</span>
+        <span class="badge badge-primary">{% icon "users" "icon-sm" %}{{ reservation.expected_participants }} participants</span>
     </div>
 
     <div class="summary-grid detail-section">
         <section>
-            <h3>Customer</h3>
+            <h3 class="with-icon">{% icon "user" %}Customer</h3>
             <dl>
                 <dt>Name</dt>
                 <dd>{{ reservation.customer.last_name }}, {{ reservation.customer.first_name }}{% if reservation.customer.middle_initial %} {{ reservation.customer.middle_initial }}.{% endif %}</dd>
@@ -32,7 +32,7 @@
         </section>
 
         <section>
-            <h3>Venue</h3>
+            <h3 class="with-icon">{% icon "building-2" %}Venue</h3>
             <dl>
                 <dt>Name</dt>
                 <dd>{{ reservation.venue.venue_name }}</dd>
@@ -47,7 +47,7 @@
         </section>
 
         <section>
-            <h3>Booking</h3>
+            <h3 class="with-icon">{% icon "calendar-days" %}Booking</h3>
             <dl>
                 <dt>From</dt>
                 <dd>{{ reservation.start_datetime|date:"M j, Y, g:i A" }}</dd>

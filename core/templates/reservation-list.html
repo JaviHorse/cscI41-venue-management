@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
 {% block title %}State Spaces | My Reservations{% endblock %}
 
@@ -44,20 +44,21 @@
                 <h3>{{ reservation.venue.venue_name }}</h3>
                 <p class="muted">{{ reservation.venue.floor }}F {{ reservation.venue.building.building_name }}, {{ reservation.venue.building.street }}, {{ reservation.venue.building.district }}, {{ reservation.venue.building.city }}</p>
                 <ul class="facts">
-                    <li><strong>{{ reservation.expected_participants }}</strong> participants</li>
-                    <li>From <strong>{{ reservation.start_datetime|date:"M j, Y, g:i A" }}</strong></li>
-                    <li>To <strong>{{ reservation.end_datetime|date:"M j, Y, g:i A" }}</strong></li>
+                    <li>{% icon "users" %}<span><strong>{{ reservation.expected_participants }}</strong> participants</span></li>
+                    <li>{% icon "calendar" %}<span>From <strong>{{ reservation.start_datetime|date:"M j, Y, g:i A" }}</strong></span></li>
+                    <li>{% icon "calendar-check" %}<span>To <strong>{{ reservation.end_datetime|date:"M j, Y, g:i A" }}</strong></span></li>
                 </ul>
                 {# The agent assigned to this venue on the reservation date (VENUE_ASSIGNMENT); an assignment with no end date is still running. #}
                 <p class="muted">Agent: <strong class="agent-name">{% with day=reservation.start_datetime.date %}{% for assignment in reservation.venue.assignments.all %}{% if assignment.start_date <= day %}{% if not assignment.end_date or assignment.end_date >= day %}{{ assignment.agent }}{% endif %}{% endif %}{% endfor %}{% endwith %}</strong></p>
             </div>
 
-            <a class="btn btn-primary" href="{% url 'core:reservation-detail' reservation.pk %}">View Reservation</a>
+            <a class="btn btn-primary" href="{% url 'core:reservation-detail' reservation.pk %}">View Reservation{% icon "arrow-right" %}</a>
         </article>
     {% empty %}
         <div class="card empty">
+            {% icon "calendar-x" "icon-empty" %}
             <p>You have not made any reservations yet.</p>
-            <a class="btn btn-primary" href="{% url 'core:venue-list' %}">Browse Venues</a>
+            <a class="btn btn-primary" href="{% url 'core:venue-list' %}">{% icon "building-2" %}Browse Venues</a>
         </div>
     {% endfor %}
 </div>
